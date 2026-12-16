@@ -1,0 +1,38 @@
+{{/*
+  The login challenge. It receives no data. Post code, or recovery_code, to
+  the route named twofactor.challenge.store. Override it in
+  resources/views/vendor/twofactor/challenge.html.
+*/}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two-factor authentication</title>
+</head>
+<body>
+<main>
+    <h1>Two-factor authentication</h1>
+    <p>Please confirm access to your account by entering the authentication code provided by your authenticator application, or one of your emergency recovery codes.</p>
+
+    <form method="POST" action="{{route "twofactor.challenge.store"}}">
+        {{csrfField}}
+
+        <div>
+            <label for="code">Code</label>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autofocus>
+            {{with error "code"}}<p role="alert">{{.}}</p>{{end}}
+        </div>
+
+        <details{{if error "recovery_code"}} open{{end}}>
+            <summary>Use a recovery code</summary>
+            <label for="recovery_code">Recovery code</label>
+            <input id="recovery_code" name="recovery_code" type="text" autocomplete="off">
+            {{with error "recovery_code"}}<p role="alert">{{.}}</p>{{end}}
+        </details>
+
+        <button type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>
